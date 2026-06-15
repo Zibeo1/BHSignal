@@ -16,8 +16,7 @@ This repository is organized for the Variant 2 integration model:
 ├── apps/
 │   └── web-frontend/           # Angular + Tailwind (frontend workspace)
 ├── services/
-│   ├── integration-api/        # Spring Boot integration API (scaffold docs)
-│   └── scraper-service/        # Klix scraper service (implemented)
+│   └── integration-api/        # Spring Boot integration API (scaffold docs)
 ├── infra/
 │   └── docker-compose.yml      # Local infra stack
 └── docs/
@@ -26,22 +25,14 @@ This repository is organized for the Variant 2 integration model:
 
 ## Current Status
 
-- scraper service implemented with:
-  - Klix RSS ingestion
-  - location extraction + coordinates from local catalog
-  - dedicated database
-  - outbox webhook delivery with retry/backoff
-  - API for news feed and operational endpoints
+- scraper service moved to its own repository: https://github.com/Zibeo1/bhsignal-scraper
+  (Klix + crna-hronika RSS ingestion, location extraction, outbox webhook delivery)
 - integration API and frontend prepared as clean modules for next step
 
-## Quick Start (Scraper Only)
+## Quick Start (Scraper)
 
-```bash
-cd services/scraper-service
-python3 -m pip install '.[test]'
-pytest
-uvicorn app.main:app --reload --port 8081
-```
+The scraper now lives in its own repository:
+https://github.com/Zibeo1/bhsignal-scraper
 
 Then trigger a scrape run:
 
